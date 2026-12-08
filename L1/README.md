@@ -1,49 +1,45 @@
 # L1: 49-Day Comparative Engineering Core (`Python ↔ Rust ↔ C / Modern C++`)
 
-> **FEED THIS FILE + [plan/plan.md](plan/plan.md) TO YOUR AI WHEN EXECUTING DAYS 01–49.**  
+> **FEED `00_AGENT_FEED/` + THIS FILE + [../01_PROGRESS/02_L1_49DAY_PLAN.md](../01_PROGRESS/02_L1_49DAY_PLAN.md) TO YOUR AI WHEN EXECUTING DAYS 01–49.**  
 > **Primary Spike (70%):** High-Performance Simulation, Aerospace Physics & Scientific Software (`Python + Rust + Modern C++`).  
 > **Secondary Capability (30%):** Embedded Systems, Flight Software, Robotics & HIL (`C + Modern C++ + Rust`).
 
 ---
 
-## 1. Verified Local Toolchain (Audited 2026-12-08)
+## 1. Comparative Engineering Guide & Verified Local Toolchain
 
+### Verified Local Toolchain (Audited 2026-12-08)
 Never assume an unverified version. Below is the measured environment on this Linux workstation (`[PROVEN]`):
 
 | Tool | Status | Detected Version / Action Required |
 | :--- | :--- | :--- |
-| **Python** | `[PROVEN]` Installed | `Python 3.10.12` (`/usr/bin/python3`, `/usr/bin/pip3`) |
+| **Python + `.venv`** | `[PROVEN]` Installed | `Python 3.10.12` + `L1/PYTHON/.venv` (`pytest 9.2.0`, `mypy 2.4.1`, `ruff 0.17.6`) |
+| **Rust Toolchain** | `[PROVEN]` Installed | `rustc 1.100.1`, `cargo 1.100.1`, `clippy 0.1.100`, `rustfmt 1.11.0-stable` (`~/.cargo/bin`) |
 | **GCC / G++** | `[PROVEN]` Installed | `gcc 11.4.0` / `g++ 11.4.0` (supports C17, C++20, `-fsanitize=address,undefined`) |
 | **CMake / GDB / perf** | `[PROVEN]` Installed | `cmake 3.22.1`, `gdb 12.1`, `perf 6.8.12` |
 | **Git / Docker** | `[PROVEN]` Installed | `git 2.34.1`, `docker 29.6.1` |
-| **Rust (`rustc` / `cargo`)** | **MISSING** | - [ ] Install via `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh` and record `rustc --version` |
-| **Valgrind** | **MISSING** | - [ ] Install (`sudo apt install valgrind`) for heap/leak checks alongside ASan |
-| **Python `.venv` QA Tools** | **MISSING** | - [ ] Create `L1/PYTHON/.venv` and install `pytest`, `mypy`, `ruff` (no global `pip install`) |
-| **Clang / LLDB** *(Optional)* | **MISSING** | - [ ] Optionally install `clang`, `clang++`, `lldb` for cross-compiler diagnostics |
+| **Antigravity IDE Extensions** | `[PROVEN]` Installed | `rust-lang.rust-analyzer`, `tamasfe.even-better-toml`, `vadimcn.vscode-lldb`, `llvm-vs-code-extensions.vscode-clangd`, `webfreak.debug`, `ms-vscode.cmake-tools`, `twxs.cmake`, `charliermarsh.ruff`, `ms-python.mypy-type-checker` |
+| **Valgrind** *(Requires `sudo`)* | **MISSING** | - [ ] Run `sudo apt update && sudo apt install -y valgrind` for C/C++ heap/leak checks alongside ASan |
+| **Clang / LLDB** *(Optional, `sudo`)* | **MISSING** | - [ ] Optionally run `sudo apt install -y clang clangd lldb` for cross-compiler diagnostics |
 
----
-
-## 2. Clean Workspace Layout (Zero Pre-Built Solutions)
+### Clean Workspace Layout (Zero Pre-Built Solutions)
 
 ```text
 L1/
-├── README.md        # This comparative guide, toolchain baseline, and passing gates
-├── plan/plan.md     # 49-Day (7-Week) comparative curriculum with manual [ ] checkboxes
+├── README.md        # Comparative guide, toolchain, templates & verified primary sources
 ├── PYTHON/          # Clean Python 3.10+ workspace (.gitignore + .gitkeep only)
 ├── RUST/            # Clean Rust Cargo workspace (.gitignore + .gitkeep only)
 ├── C/               # Clean C11/C17 bare-metal/systems workspace (.gitignore + .gitkeep only)
 └── CPP/             # Clean Modern C++17/20 & CMake workspace (.gitignore + .gitkeep only)
 ```
 
-Recommended per-day structure (use [../templates/kata_ticket/TICKET.md](../templates/kata_ticket/TICKET.md)):
+Recommended per-day layout inside your sandboxes (using Section 3 templates below):
 - `dayXX/TICKET.md` (manual `- [ ]` boxes, governing math, invariants, failure modes)
 - `dayXX/src/` (clean-room implementation written by you from blank files)
 - `dayXX/tests/` (adversarial unit, convergence, and fault-injection tests)
 - `dayXX/DEFENSE.md` (5 closed-book questions + 150-word IELTS Band 8.5+ defense)
 
----
-
-## 3. Comparative Language Lens (Why Three Languages?)
+### Comparative Language Lens (Why Three Languages?)
 
 | Dimension | `Python 3.10+` | `Rust` | `C17 / Modern C++20` |
 | :--- | :--- | :--- | :--- |
@@ -56,9 +52,9 @@ Using all three prevents `ephemeral (short-lived)` syntax-only knowledge and for
 
 ---
 
-## 4. Strict Teaching & Quality Gates (Enforced Every Day)
+## 2. Quality, Sanitizer & Static-Analysis Gates (Enforced Every Day)
 
-Follow [../AGENTS.md](../AGENTS.md): default to **`MODE 1 (Independent Build)`**, open every concept with **Genesis -> First-Principles Mechanism -> Catastrophic Failure Mode**, weave **3–6 IELTS C1/C2 words with bracketed meanings**, and never let an AI check `- [ ]` boxes.
+Follow [../00_AGENT_FEED/02_FIRM_RULES.md](../00_AGENT_FEED/02_FIRM_RULES.md): default to **`MODE 1 (Independent Build)`**, open every concept with **Genesis -> First-Principles Mechanism -> Catastrophic Failure Mode**, weave **3–6 IELTS C1/C2 words with bracketed meanings**, and never let an AI check `- [ ]` boxes.
 
 ### Daily Passing Gates (All 5 Mandatory)
 1. **Invariant & Spec Gate (`TICKET.md`):** Governing equations, units, memory budget, and Big-O bounds written *before* coding.
@@ -68,4 +64,119 @@ Follow [../AGENTS.md](../AGENTS.md): default to **`MODE 1 (Independent Build)`**
    - **Rust:** `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, zero `.unwrap()`/`.expect()` in library code, `// SAFETY:` on any `unsafe`.
    - **C / C++:** `-Wall -Wextra -Werror -pedantic` + `-fsanitize=address,undefined` (and `valgrind --leak-check=full` for C/C++ heap code).
 4. **Verification & Profiling Gate:** Physics/R&D kernels `corroborate (confirm with independent evidence)` analytical solutions or brute-force oracles within documented tolerance; HPC kernels profiled with `perf`/flamegraphs.
-5. **Oral Defense & 14-Day Rebuild Gate:** Answer `DEFENSE.md` from memory + 150-word IELTS Band 8.5+ technical defense, then schedule the 14-day closed-book rebuild in [../assessments/MASTERY_LEDGER.md](../assessments/MASTERY_LEDGER.md).
+5. **Oral Defense & 14-Day Rebuild Gate:** Answer `DEFENSE.md` from memory + 150-word IELTS Band 8.5+ technical defense, then schedule the 14-day closed-book rebuild in [../01_PROGRESS/03_MASTERY_LEDGER.md](../01_PROGRESS/03_MASTERY_LEDGER.md).
+
+---
+
+## 3. Reusable Kata Ticket & 5-Question Oral Defense Templates
+
+### A. Kata Ticket Template (`dayXX/TICKET.md`)
+
+````markdown
+# TICKET: `<L1-WX-DXX>` — `<Short Engineering Title>`
+
+> **Mode:** `MODE 1 (Independent Build)` | **Languages:** `<Python / Rust / C / C++>`  
+> **Rule:** Complete Sections 1–2 BEFORE opening an editor. Tick checkboxes manually ONLY after passing tests and `DEFENSE.md`.
+
+## 1. First-Principles Curiosity Brief (Mandatory)
+- **Genesis:** What physical, mathematical, or hardware bottleneck forced engineers to invent this construct?
+- **First-Principles Mechanism:** What happens in CPU registers, cache lines, stack/heap memory, compiler IR, or governing differential equations?
+- **Catastrophic Failure Mode:** How does a naive implementation fail silently or violently (e.g., `NaN` drift, false sharing, UB, signed overflow, CFL blow-up)?
+
+## 2. Mathematical & Architectural Spec (Pre-Code Gate)
+- **Governing Equations / Invariants:** `<Write exact formulas, conservation laws, or state-transition rules>`
+- **Physical Units & Input Domain:** `<SI units, valid bounds, invalid-input error taxonomy>`
+- **Data Layout & Complexity Budget:**
+  - Time Complexity: `O(...)`
+  - Space / Allocation Budget: `O(...)` (`zero heap allocations in hot loop? Yes/No`)
+  - Memory Layout (`AoS` vs. `SoA` / cache-line alignment): `<describe>`
+- **Public Interface Signature (Blank Stub Only — No Implementation):**
+  ```text
+  <Paste trait/function/header signature only>
+  ```
+
+## 3. Acceptance Criteria & Manual Checklist
+- [ ] **Spec & Prediction Logged:** Predicted expected output, runtime scaling, and edge-case failure modes before coding.
+- [ ] **Clean-Room Build:** Implemented from empty `src/` files without AI code generation or copy-paste.
+- [ ] **Unit & Analytical Tests Pass:** Verified against closed-form analytical solution or brute-force oracle.
+- [ ] **Adversarial QA (`MODE 3`) Pass:** Tested `NaN`, `Inf`, empty/zero inputs, max bounds, and fault injection.
+- [ ] **Static & Sanitizer Clean:**
+  - Python: `pytest` + `mypy --strict` + `ruff check`
+  - Rust: `cargo fmt --check` + `cargo clippy --all-targets -- -D warnings` + zero `.unwrap()` in libs
+  - C/C++: `-Wall -Wextra -Werror -fsanitize=address,undefined` + `valgrind` clean
+- [ ] **Profiled (`[PROVEN]`):** Recorded runtime / RSS / `perf` flamegraph metrics (in `--release` / `-O3`, never debug builds).
+- [ ] **Oral Defense & 14-Day Rebuild Scheduled:** Passed `DEFENSE.md` and logged rebuild date in `01_PROGRESS/03_MASTERY_LEDGER.md`.
+
+## 4. IELTS Band 8.5+ Precision Vocabulary Targets (Use in Defense)
+Pick 3–5 relevant terms and practice weaving them naturally:
+- `parsimonious (efficient with minimal resources)`
+- `corroborate (confirm with independent evidence)`
+- `mitigate (reduce the severity of)`
+- `discrepancy (unexpected difference)`
+- `ephemeral (short-lived)`
+````
+
+### B. Closed-Book Oral Defense Template (`dayXX/DEFENSE.md`)
+
+````markdown
+# DEFENSE: `<L1-WX-DXX>` — Closed-Book Oral & Written Technical Defense
+
+> **Instructions:** Close all code, AI chats, and notes. Answer all 5 questions from memory, then write a crisp 150-word IELTS Band 8.5+ engineering summary.
+
+## 1. Five Closed-Book Oral Defense Questions
+1. **First-Principles Why:** Derive the governing invariant, stability condition, or memory-layout constraint from scratch. Why does violating it break the system?
+2. **Complexity & Hardware Cost:** What is the exact Big-O time/space cost, and where do CPU cache misses, heap allocations, or FFI crossings dominate?
+3. **Language Trade-Off (`Python` vs. `Rust` vs. `C/C++`):** What safety guarantee did Rust/C++ enforce (or fail to enforce) here that Python pushed to runtime (or vice versa)?
+4. **Catastrophic Edge Case:** Which hostile input (`NaN`, zero `dt`, integer wraparound, truncated packet, singular matrix) was hardest to handle, and how does your code reject it without panicking?
+5. **Improvement / Redesign:** If throughput had to improve $10\times$ or RAM shrink $5\times$ on flight hardware, what exact structural change would you make?
+
+## 2. 150-Word IELTS Band 8.5+ Technical Summary
+*(Write 135–165 words: clear thesis -> mechanism -> quantified `[PROVEN]` verification result -> failure-mitigation conclusion. Include 3–5 precise academic/engineering terms.)*
+
+```text
+<Draft your 150-word defense here>
+```
+
+## 3. Sign-Off Gate (Manual Only)
+- [ ] Answered all 5 questions accurately without notes.
+- [ ] 150-word summary reviewed for Band 8.5+ clarity, precision, and zero unsupported claims.
+- [ ] 14-day closed-book rebuild date set: `YYYY-MM-DD`.
+````
+
+---
+
+## 4. Verified Primary Sources (Zero Fabricated Citations)
+
+> **Zero-Fabrication Rule:** Only list real, standard textbooks, official documentation roots, and standards. Never invent page numbers, DOIs, or unverified papers. Verify exact standard revisions before citing in formal papers.
+
+### Core Languages & Tooling (Official Docs)
+- **Python 3.10+ Documentation:** https://docs.python.org/3/ (`struct`, `memoryview`, `dataclasses`, `asyncio`, `ctypes`, `cProfile`, `tracemalloc`)
+- **The Rust Programming Language & Reference:** https://doc.rust-lang.org/book/ and https://doc.rust-lang.org/nomicon/ (FFI, `unsafe`, atomics, `#[repr(C)]`)
+- **Rustonomicon / Atomics & Locks:** Mara Bos, *Rust Atomics and Locks* (O'Reilly, 2023) — canonical reference for `Acquire`/`Release`, cache lines, and lock-free SPSC queues.
+- **C++ Reference:** https://en.cppreference.com/ (C++17/C++20 RAII, `std::span`, `std::variant`, `<atomic>`, `alignas`)
+- **Linux `perf` & Profiling:** Brendan Gregg, *Systems Performance* (2nd ed., Addison-Wesley) & Linux `perf` wiki (https://perf.wiki.kernel.org/)
+
+### Numerical Methods, CFD, FEM & Verification/Validation (Spike A)
+- **Floating-Point Arithmetic:** David Goldberg, *"What Every Computer Scientist Should Know About Floating-Point Arithmetic"* (ACM Computing Surveys, 1991)
+- **CFD / Finite Volume & Stability:**
+  - Randall J. LeVeque, *Finite Volume Methods for Hyperbolic Problems* (Cambridge University Press, 2002)
+  - Suhas V. Patankar, *Numerical Heat Transfer and Fluid Flow* (Hemisphere, 1980)
+  - John D. Anderson Jr., *Modern Compressible Flow* & *Computational Fluid Dynamics: The Basics with Applications* (McGraw-Hill)
+- **Verification & Validation Standards:**
+  - **ASME V&V 20-2009:** *Standard for Verification and Validation in Computational Fluid Dynamics and Heat Transfer* (Grid Convergence Index / Richardson Extrapolation)
+  - Patrick J. Roache, *Verification and Validation in Computational Science and Engineering* (Hermosa Publishers)
+- **Finite Element Method (FEM):**
+  - Daryl L. Logan, *A First Course in the Finite Element Method* (Cengage)
+  - O. C. Zienkiewicz, R. L. Taylor, & J. Z. Zhu, *The Finite Element Method: Its Basis and Fundamentals* (Elsevier)
+- **Sparse Linear Algebra & HPC:** Yousef Saad, *Iterative Methods for Sparse Linear Systems* (2nd ed., SIAM, 2003 — CSR format, Conjugate Gradient, preconditioning)
+
+### Embedded Systems, Flight Software, GNC & Mechanical Design (Spike B)
+- **Attitude Estimation & Quaternions:**
+  - Joan Solà, *"Quaternion Kinematics for the Error-State Kalman Filter"* (2017) — canonical reference for $SO(3)$ error-state MEKF.
+  - F. Landis Markley & John L. Crassidis, *Fundamentals of Spacecraft Attitude Determination and Control* (Springer, 2014)
+- **Discrete Control & DSP:** Gene F. Franklin, J. David Powell, & Michael L. Workman, *Digital Control of Dynamic Systems* (anti-windup, PID, discretization)
+- **GD&T & Tolerance Stack-Up:** **ASME Y14.5** (*Dimensioning and Tolerancing*)
+- **Safety-Critical Software Discipline *(Reference Only — Not Certification Authority)*:**
+  - **RTCA DO-178C / EUROCAE ED-12C:** *Software Considerations in Airborne Systems and Equipment Certification*
+  - **MISRA C:2012 / MISRA C++:2023:** Guidelines for safety-critical C and C++ subsets
+  - **SAE ARP4754A / ARP4761:** Civil aircraft systems development & FMEA safety assessment

@@ -5,6 +5,30 @@
 
 ---
 
+## Weekly Pacing Schedules & Spike Weighting
+
+**Mandatory Core Stack:** `Python 3.10+` + `Rust` + `C & Modern C++17/20` + Daily Linux/GDB/ASan/UBSan/Valgrind/`perf`/Git CI.  
+**Spike Weighting:** 70% **Spike A** (numerical kernels, cache/SoA optimization, sparse linear algebra, CFD/FEM, Python↔Rust/C++ FFI) + 30% **Spike B** (bit framing, typestate FSMs, lock-free queues, fixed-point Q16.16, closed-loop PID).
+
+| Block | **20 hrs/week Track** *(Heavy BTech Weeks)* | **35 hrs/week Track** *(Break / Light Weeks)* | Daily Non-Negotiables |
+| :--- | :--- | :--- | :--- |
+| **Mon–Tue (2d)** | 2.5 hrs/day: 1 Track A DSA + 1 Track B mechanics (`Python` ↔ `Rust`) | 5.0 hrs/day: 2 Track A DSA + Track B (`Python` ↔ `Rust` ↔ `C/C++`) + sanitizers | 20 min/day IELTS vocab & spoken summary |
+| **Wed–Thu (2d)** | 3.0 hrs/day: Track C R&D physics/systems kernel + analytical tests | 5.5 hrs/day: Track C dual-language kernel + `perf`/cache profiling | `TICKET.md` spec BEFORE code (`MODE 1`) |
+| **Fri (1d)** | 3.0 hrs: C/Modern C++ ABI/RAII/pointer bridge + `gdb`/Valgrind | 5.0 hrs: C/C++ bridge + FFI (`ctypes`/`cdylib`/PyBind) + CI check | Zero `.unwrap()`, `-Wall -Wextra -Werror` |
+| **Sat (1d)** | 4.0 hrs: Adversarial QA (`MODE 3`) + Track D Sabotage Audit (`MODE 4`) | 6.0 hrs: Full integration + benchmark comparison + Sabotage Audit | Prove bugs with failing tests first |
+| **Sun (1d)** | 2.0 hrs: **14-Day Closed-Book Rebuilds** + Oral Defense + Ledger update | 3.0 hrs: **14-Day Closed-Book Rebuilds** + Whiteboard derivations + Rest | Manual `- [ ]` review only |
+
+### Macro Weekly Checkpoints
+- [ ] **Week 1 (Days 1–7):** Precision, IEEE-754 conditioning, units, bitwise registers, zero-copy framing, CRC-16, C/C++ raw pointers & RAII.
+- [ ] **Week 2 (Days 8–14):** Typestate FSMs, ring buffers, truncation vs. roundoff error, root-finding, ODEs (Symplectic Euler vs. RK4), Valgrind/ASan.
+- [ ] **Week 3 (Days 15–21):** Arena trees/KD-trees, spatial hashing, HAL & TMR voting, $O(1)$-RAM streaming (Welford), multi-source BFS & A* pathfinding.
+- [ ] **Week 4 (Days 22–28):** CPU cache coherency (false sharing), lock-free SPSC queues, GIL vs. `Send`/`Sync` vs. `std::thread`, async I/O & UDP telemetry.
+- [ ] **Week 5 (Days 29–35):** Q16.16 fixed-point DSP, OS jitter measurement (`perf`/monotonic clocks), biquad filtering, anti-windup PID & HIL fault injection.
+- [ ] **Week 6 (Days 36–42):** Sparse CSR `SpMV`, tiled matmul, SPD verification + TDMA/CG, 1D thermal Crank-Nicolson (oscillation traps) + ASME V&V GCI, AoS-to-SoA.
+- [ ] **Week 7 (Days 43–49):** Separate 2D Truss vs. Euler-Bernoulli Beam FEM, ASME Y14.5 tolerance stack-up, $SO(3)$ quaternions, MEKF, Laval/Bartz, `cdylib`/C-ABI FFI, **AeroPulse** mini-capstone.
+
+---
+
 ## Daily Engineering Loop (`Predict -> Clean-Room Code -> Adversarial QA -> Profile`)
 1. **Spec & Math (15–20 min, No AI):** Fill out `TICKET.md` (Genesis, Mechanism, Failure Mode, units, invariants, $O(\cdot)$ bounds).
 2. **Clean-Room Build (`MODE 1`):** Code from an empty file in the assigned languages (`Python`, `Rust`, `C/C++`). Zero AI solution pasting.
@@ -49,7 +73,7 @@
 
 ### Day 07 — Week 1 Bridge: C/Modern C++ RAII, Raw Pointers & CI Gate
 - [ ] **C/C++ Mechanics Bridge:** Build a fixed-header binary packet parser in raw `C17` (`malloc`/`free`, checked pointers) and refactor to Modern `C++20` (RAII `std::unique_ptr`, `std::span`, `Rule of Zero`); verify zero leaks under `ASan` and `Valgrind`.
-- [ ] **Week 1 Review Gate:** Run `pytest`, `mypy`, `cargo clippy -- -D warnings`, and `g++ -Wall -Wextra -Werror` across Days 01–07; log initial evidence in [../../assessments/MASTERY_LEDGER.md](../../assessments/MASTERY_LEDGER.md).
+- [ ] **Week 1 Review Gate:** Run `pytest`, `mypy`, `cargo clippy -- -D warnings`, and `g++ -Wall -Wextra -Werror` across Days 01–07; log initial evidence in [03_MASTERY_LEDGER.md](03_MASTERY_LEDGER.md).
 
 ---
 
