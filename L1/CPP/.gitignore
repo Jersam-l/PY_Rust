@@ -1,0 +1,15 @@
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.out
+*.d
+*.gcda
+*.gcno
+compile_commands.json
+vgcore.*
+perf.data*
+.DS_Store
+.vscode/
+.idea/

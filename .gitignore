@@ -1,0 +1,47 @@
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+
+# Rust
+target/
+**/*.rs.bk
+
+# C / C++ / CMake
+build/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.dSYM/
+compile_commands.json
+
+# Profiling, logs & scratch artifacts
+perf.data*
+flamegraph.svg
+*.gcda
+*.gcno
+*.gcov
+vgcore.*
+*.log

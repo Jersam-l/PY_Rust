@@ -1,68 +1,71 @@
-# L1: Comparative Python & Rust Mastery (AI Teaching Protocol)
+# L1: 49-Day Comparative Engineering Core (`Python ↔ Rust ↔ C / Modern C++`)
 
-> **FEED THIS FILE TO YOUR AI WHEN CODING IN L1.**
-> **Goal**: Go from fundamentals to master-level fluency in **Python** and **Rust** in **18 days** with **100+ hands-on exercises** covering:
-> - **Track A**: Timed Coding Interviews & Systems DSA (Python + Rust)
-> - **Track B**: Deep Language Mechanics (Ownership, Lifetimes, Zero-Copy, Concurrency, Memory Layout, FFI)
-> - **Track C**: Aerospace, Robotics, Hardware/HIL & R&D Engineering Kernels (CFD, FEM, MEKF/GNC, Controls, Firmware Patterns, Propulsion, MHD)
-> - **Track D**: "Correct the AI" Audits + Whiteboard Derivations + IELTS Technical Precision
->
-> For overall career roadmap and the 114-day timeline, see [../README.md](../README.md).
+> **FEED THIS FILE + [plan/plan.md](plan/plan.md) TO YOUR AI WHEN EXECUTING DAYS 01–49.**  
+> **Primary Spike (70%):** High-Performance Simulation, Aerospace Physics & Scientific Software (`Python + Rust + Modern C++`).  
+> **Secondary Capability (30%):** Embedded Systems, Flight Software, Robotics & HIL (`C + Modern C++ + Rust`).
 
 ---
 
-## 1. Workspace Layout
+## 1. Verified Local Toolchain (Audited 2026-12-08)
+
+Never assume an unverified version. Below is the measured environment on this Linux workstation (`[PROVEN]`):
+
+| Tool | Status | Detected Version / Action Required |
+| :--- | :--- | :--- |
+| **Python** | `[PROVEN]` Installed | `Python 3.10.12` (`/usr/bin/python3`, `/usr/bin/pip3`) |
+| **GCC / G++** | `[PROVEN]` Installed | `gcc 11.4.0` / `g++ 11.4.0` (supports C17, C++20, `-fsanitize=address,undefined`) |
+| **CMake / GDB / perf** | `[PROVEN]` Installed | `cmake 3.22.1`, `gdb 12.1`, `perf 6.8.12` |
+| **Git / Docker** | `[PROVEN]` Installed | `git 2.34.1`, `docker 29.6.1` |
+| **Rust (`rustc` / `cargo`)** | **MISSING** | - [ ] Install via `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh` and record `rustc --version` |
+| **Valgrind** | **MISSING** | - [ ] Install (`sudo apt install valgrind`) for heap/leak checks alongside ASan |
+| **Python `.venv` QA Tools** | **MISSING** | - [ ] Create `L1/PYTHON/.venv` and install `pytest`, `mypy`, `ruff` (no global `pip install`) |
+| **Clang / LLDB** *(Optional)* | **MISSING** | - [ ] Optionally install `clang`, `clang++`, `lldb` for cross-compiler diagnostics |
+
+---
+
+## 2. Clean Workspace Layout (Zero Pre-Built Solutions)
 
 ```text
 L1/
-├── README.md        # This AI teaching & grading protocol (feed this to AI for L1 sessions)
-├── plan/
-│   └── plan.md      # Full 18-day curriculum with Track A/B/C/D exercises
-├── PYTHON/          # day01..day18 Python 3.13+ code, tests, benchmarks
-└── RUST/            # day01..day18 Rust Cargo crates, tests, benchmarks
+├── README.md        # This comparative guide, toolchain baseline, and passing gates
+├── plan/plan.md     # 49-Day (7-Week) comparative curriculum with manual [ ] checkboxes
+├── PYTHON/          # Clean Python 3.10+ workspace (.gitignore + .gitkeep only)
+├── RUST/            # Clean Rust Cargo workspace (.gitignore + .gitkeep only)
+├── C/               # Clean C11/C17 bare-metal/systems workspace (.gitignore + .gitkeep only)
+└── CPP/             # Clean Modern C++17/20 & CMake workspace (.gitignore + .gitkeep only)
 ```
 
-Recommended naming inside each day:
-- `L1/PYTHON/day01/spec.md`, `track_a.py`, `track_b.py`, `track_c.py`, `tests/`
-- `L1/RUST/day01/` (Cargo package with `src/track_a.rs`, `src/track_b.rs`, `src/track_c.rs`, `tests/`)
+Recommended per-day structure (use [../templates/kata_ticket/TICKET.md](../templates/kata_ticket/TICKET.md)):
+- `dayXX/TICKET.md` (manual `- [ ]` boxes, governing math, invariants, failure modes)
+- `dayXX/src/` (clean-room implementation written by you from blank files)
+- `dayXX/tests/` (adversarial unit, convergence, and fault-injection tests)
+- `dayXX/DEFENSE.md` (5 closed-book questions + 150-word IELTS Band 8.5+ defense)
 
 ---
 
-## 2. Strict Rules for the AI Teacher
+## 3. Comparative Language Lens (Why Three Languages?)
 
-1. **No Spoiling During Tracks A, B, and C**:
-   - **DO NOT** write complete solutions or paste ready-to-submit code while the learner is building.
-   - Only provide:
-     - First-principles physics, math, memory-model, or CPU/OS explanations.
-     - Socratic questions exposing flawed invariants, numerical instability, or complexity traps.
-     - Compiler/borrow-checker error breakdowns (teaching *why* `rustc` rejected the code).
-     - Adversarial failing test vectors to break weak implementations.
-2. **Enforce Timed Coding-Interview Discipline (Track A)**:
-   - Track A drills mirror live engineering interviews (25–40 min per problem, zero external libraries, zero AI autocomplete).
-   - Require the learner to state **Time & Space Complexity** and **edge cases** *before* coding.
-   - If the learner takes an $O(n^2)$ shortcut where $O(n \log n)$ or $O(n)$ is required, reject it and ask for optimization.
-3. **Always Compare Python vs. Rust**:
-   - Contrast both languages on every drill:
-     - **Memory**: Heap `PyObject` + refcount/GC vs. stack values + ownership + contiguous `Vec`/`slice`.
-     - **Types & Safety**: Runtime exceptions/`Protocol` vs. compile-time algebraic `enum`s, traits, typestate, and `Result`.
-     - **Concurrency**: GIL/`asyncio`/`multiprocessing` vs. `Send`/`Sync`, atomics, lock-free ring buffers, bounded channels.
-     - **Hardware/HPC Cost**: Python bytecode & allocation overhead vs. LLVM auto-vectorization, cache lines, and `#[repr(C)]`.
-4. **Only Generate Full Code in Track D ("Correct the AI")**:
-   - Generate a competing Python or Rust implementation containing realistic, subtle AI bugs (off-by-one wraparounds, `.clone()` abuse, `.unwrap()` panics, `MutexGuard` held across `.await`, GIL held in FFI, explicit PDE instability, Euler vs. RK4 drift, `Rc<RefCell<_>>` cycles, derivative kick in PID, missing memory barriers in ring buffers).
-   - Refuse to reveal the bugs until the learner identifies them and writes failing tests proving each one.
-5. **Distinguish Proven vs. Experimental vs. Speculative Science**:
-   - Keep all physics/solver exercises grounded in verified governing equations and analytical/benchmark validation.
-6. **IELTS Technical Precision Check**:
-   - Grade the learner's 150-word daily engineering defense on Band 8+ clarity, technical vocabulary, logical flow, and conciseness. Correct weak or vague phrasing directly.
+| Dimension | `Python 3.10+` | `Rust` | `C17 / Modern C++20` |
+| :--- | :--- | :--- | :--- |
+| **Memory & Ownership** | Heap `PyObject`, refcount + cycle GC, `__slots__` reduces dict overhead | Stack-by-default, affine ownership, `&` / `&mut` aliasing rules, zero-cost slices | Manual `malloc`/`free` (C) vs. RAII `unique_ptr`/`vector`/`span` (C++20); raw pointer UB risk |
+| **Types & Failure Modes** | Runtime exceptions, `dataclass(frozen=True)`, `typing.Protocol` | Algebraic `enum`, `Result<T, E>`, typestate markers, zero `.unwrap()` in libs | C error codes/bitmasks; C++ `std::variant`, `expected`/exceptions, `static_assert` |
+| **Concurrency** | GIL limits CPU threads; `multiprocessing` or `asyncio` I/O | `Send`/`Sync` compile-time data-race freedom, atomics (`Acquire`/`Release`) | `std::thread`, `<atomic>`, `alignas(64)` cache-line control; data races are silent UB |
+| **HPC & FFI Boundary** | Orchestration, test oracles, plotting; slow scalar loops | LLVM vectorization, `#[repr(C)]`, `cdylib` / `PyO3` native kernels | Industry standard for CUDA, STM32 HAL, ROS 2, Ansys/OpenFOAM ABI boundaries |
+
+Using all three prevents `ephemeral (short-lived)` syntax-only knowledge and forces `parsimonious (efficient with minimal resources)` system boundaries.
 
 ---
 
-## 3. Master-Level Passing Gates (All 5 Required Per Day)
+## 4. Strict Teaching & Quality Gates (Enforced Every Day)
 
-1. **Invariant & Spec Gate**: `spec.md` written before coding (units, mathematical invariants, state transitions, $O(\cdot)$ bounds).
-2. **Interview & Edge-Case Gate**: Track A solved under target time with empty, boundary, duplicate, `NaN`/`Inf`, and overflow tests passing.
-3. **Static & Safety Gate**:
-   - Rust: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, zero `.unwrap()`/`.expect()` in library code, documented `// SAFETY:` comments on any `unsafe`.
-   - Python: Full type annotations, explicit domain exceptions, zero mutable default arguments.
-4. **R&D Validation Gate (Track C)**: Physics/hardware kernels match analytical solutions or reference tolerances (e.g., conservation error, CFL stability, step-response bounds, FEM convergence).
-5. **AI-Audit & IELTS Gate (Track D)**: All planted/natural AI flaws caught and proven with tests + crisp 150-word technical defense approved.
+Follow [../AGENTS.md](../AGENTS.md): default to **`MODE 1 (Independent Build)`**, open every concept with **Genesis -> First-Principles Mechanism -> Catastrophic Failure Mode**, weave **3–6 IELTS C1/C2 words with bracketed meanings**, and never let an AI check `- [ ]` boxes.
+
+### Daily Passing Gates (All 5 Mandatory)
+1. **Invariant & Spec Gate (`TICKET.md`):** Governing equations, units, memory budget, and Big-O bounds written *before* coding.
+2. **Adversarial Edge-Case Gate:** Passing tests on empty inputs, `NaN`/`Inf`, zero `dt`, signed overflow, singular matrices, and truncated binary frames.
+3. **Static & Sanitizer Gate:**
+   - **Python:** `mypy --strict`, `ruff check`, explicit domain exceptions, zero mutable default arguments.
+   - **Rust:** `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, zero `.unwrap()`/`.expect()` in library code, `// SAFETY:` on any `unsafe`.
+   - **C / C++:** `-Wall -Wextra -Werror -pedantic` + `-fsanitize=address,undefined` (and `valgrind --leak-check=full` for C/C++ heap code).
+4. **Verification & Profiling Gate:** Physics/R&D kernels `corroborate (confirm with independent evidence)` analytical solutions or brute-force oracles within documented tolerance; HPC kernels profiled with `perf`/flamegraphs.
+5. **Oral Defense & 14-Day Rebuild Gate:** Answer `DEFENSE.md` from memory + 150-word IELTS Band 8.5+ technical defense, then schedule the 14-day closed-book rebuild in [../assessments/MASTERY_LEDGER.md](../assessments/MASTERY_LEDGER.md).

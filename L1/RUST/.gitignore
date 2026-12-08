@@ -1,0 +1,10 @@
+target/
+**/*.rs.bk
+*.pdb
+*.so
+*.out
+perf.data*
+flamegraph.svg
+.DS_Store
+.vscode/
+.idea/
