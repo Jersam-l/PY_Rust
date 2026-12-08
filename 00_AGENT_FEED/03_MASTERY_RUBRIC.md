@@ -19,6 +19,6 @@
 - **Reset Rule:** Blocked >15 min or failing invariants resets kernel to `L1` for targeted re-drill.
 
 ## Mandatory Rebuild Kernels
-- `D03/04` Bitwise Packer + CRC-16 Framer | `D08` Fixed `RingBuffer<T>` | `D11` Symplectic/RK4 Propagator
-- `D16` Arena KD-Tree Search | `D19` Welford $O(1)$ Streamer | `D23` Cache-Padded (`align(64)`) SPSC Queue
-- `D30/32` Q16.16 + Anti-Windup PID | `D36/38` CSR `SpMV` + SPD CG | `D43/44` Gauss + Truss/Beam FEM | `D45/46` $SO(3)$ MEKF
+- **Stage 1->2:** `D06` Bitwise Packer | `D11/12` Rust Telemetry Parser | `D19` Fixed `RingBuffer<T>` | `D20` Welford Streamer
+- **Stage 2->3:** `D22` Arena KD-Tree Search | `D28` CSR `SpMV` + Gauss | `D36` Cache-Padded (`align(64)`) SPSC Queue
+- **Stage 3:** `D38/39` Q16.16 + Anti-Windup PID | `D40` Symplectic/RK4 | `D41` SPD CG | `D43/44` Truss/Beam FEM | `D45` $SO(3)$ MEKF

@@ -4,6 +4,7 @@
 
 ## Engineer & Deadline
 - **Profile:** Jerlin — Aerospace Eng BTech (Karunya, India; grad May 2028). Low budget: OSS, Linux, university labs, free compute.
+- **Starting Baseline:** `Python: Basics | C, C++, Rust, Systems Tooling: Absolute Beginner (starting from Day 1)`.
 - **Hard Milestone:** **31 March 2027** (**113 days** remaining from **8 Dec 2026**).
 - **Portfolio:** `https://jersamlithin.vercel.app/` — `[UNCHECKED]` (request snapshot before auditing).
 - **Primary Spike (70% — Spike A):** High-Performance Simulation, Aerospace Physics & Scientific Software (`Python + Rust + Modern C++ -> CUDA/HPC & V&V`).

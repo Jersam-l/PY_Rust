@@ -6,12 +6,12 @@
 ---
 
 ## 1. Active Sprint Pointer
-- **Current Horizon:** Horizon 1 — 49-Day Comparative Core (`Python` ↔ `Rust` ↔ `C/Modern C++`)
-- **Current Sprint Day:** **Day 00 -> Day 01**
-- **Active Ticket ID:** `L1-SETUP` -> `L1-W1-D01` ([02_L1_49DAY_PLAN.md](02_L1_49DAY_PLAN.md))
+- **Current Horizon:** Horizon 1 — 49-Day Comparative Core (`Python` ↔ `C` ↔ `Modern C++` ↔ `Rust`)
+- **Current Stage & Day:** **Stage 1 (Zero-to-Fluency) | Day 01**
+- **Active Ticket ID:** **`L1-D01-T01`** ([02_L1_49DAY_PLAN.md](02_L1_49DAY_PLAN.md))
 - **Weekly Time Mode:** `<Choose: 20 hrs/week Heavy BTech | 35 hrs/week Break/Light>` ([02_L1_49DAY_PLAN.md](02_L1_49DAY_PLAN.md))
-- **Active Project Gate:** `UNSTARTED` (`SPEC_DRAFT` next; see [../projects/README.md](../projects/README.md))
-- **Last Completed Checkbox:** `None yet — repository refactored on 2026-12-08`
+- **Active Project Gate:** `UNSTARTED` (`SPEC` next; see [../projects/README.md](../projects/README.md))
+- **Last Completed Checkbox:** `None yet — calibrated for Beginner C/C++/Rust baseline on 2026-12-08`
 
 ---
 
@@ -37,6 +37,8 @@ Present (`[PROVEN]`): `python3 3.10.12` + `L1/PYTHON/.venv` (`pytest 9.2.0`, `my
 - **Global Applications, Hiring Matrix & IELTS:** [04_CAREER_AND_IELTS.md](04_CAREER_AND_IELTS.md)
 
 ### Macro Checkpoints (Manual Only)
-- [ ] **Horizon 1 Complete (Days 01–49):** AeroPulse capstone + `L1` rebuilds passed.
+- [ ] **Stage 1 Gate (Day 14):** Closed-book multi-file Python + C++ + Rust build & `MODE 4` pointer/borrow audit passed (exit beginner ramp).
+- [ ] **Stage 2 Gate (Day 32):** 3 timed DSA/systems drills + live `gdb`/`ASan` bug diagnosis passed.
+- [ ] **Stage 3 Gate (Day 49 / Horizon 1 Complete):** AeroPulse capstone + Stage-3 14-day rebuilds + 200-word IELTS oral defense passed.
 - [ ] **Horizon 2 Complete (Days 50–113 | By 31 Mar 2027):** 2 Tier-2 MVP v0.1 artifacts shipped + `jersamlithin.vercel.app` updated + 3-path applications & 4 IELTS mocks done.
 - [ ] **Horizon 3 In Flight (Apr 2027 – May 2028+):** CUDA/ROS 2/physical hardware mini-product + PPO / direct sponsorship / founding execution.

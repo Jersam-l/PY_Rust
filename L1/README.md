@@ -22,6 +22,28 @@ Never assume an unverified version. Below is the measured environment on this Li
 | **Valgrind** *(Requires `sudo`)* | **MISSING** | - [ ] Run `sudo apt update && sudo apt install -y valgrind` for C/C++ heap/leak checks alongside ASan |
 | **Clang / LLDB** *(Optional, `sudo`)* | **MISSING** | - [ ] Optionally run `sudo apt install -y clang clangd lldb` for cross-compiler diagnostics |
 
+### Beginner Setup & First Compile Cheatsheet (Day 01 Reference)
+Run these exact commands inside `L1/{PYTHON,C,CPP,RUST}/`—no boilerplate bloat:
+
+```bash
+# 1. Python (.venv activation + QA)
+source L1/PYTHON/.venv/bin/activate
+python3 main.py && pytest -v && mypy --strict main.py && ruff check .
+
+# 2. C17 (Strict warnings + Address/UB Sanitizers + debug symbols)
+gcc -std=c17 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined main.c -lm -o app
+./app
+
+# 3. Modern C++20 (Strict warnings + Sanitizers)
+g++ -std=c++20 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined main.cpp -o app
+./app
+
+# 4. Rust (Activate PATH once if needed, then create/test/lint)
+. "$HOME/.cargo/env"
+cargo new day10_calc && cd day10_calc
+cargo test && cargo clippy --all-targets -- -D warnings && cargo fmt --check
+```
+
 ### Clean Workspace Layout (Zero Pre-Built Solutions)
 
 ```text
