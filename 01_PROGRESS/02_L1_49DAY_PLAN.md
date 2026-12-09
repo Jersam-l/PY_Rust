@@ -7,7 +7,7 @@
 
 ## Weekly Pacing Schedules & Spike Weighting
 
-**Mandatory Core Stack:** `Python 3.10+` + `C17` + `Modern C++20` + `Rust 1.100.1` + Daily Linux/GDB/ASan/UBSan/Valgrind/`perf`/Git CI.  
+**Mandatory Core Stack:** `Python 3.10+` + `C17` + `Modern C++20` + `Rust 1.100.1` + `MATLAB (.m verification)` + Daily Linux/GDB/ASan/UBSan/Valgrind/`perf`/Git CI.  
 **Spike Weighting:** 70% **Spike A** (numerical kernels, cache/SoA optimization, sparse linear algebra, CFD/FEM, Python↔Rust/C++ FFI) + 30% **Spike B** (bit framing, typestate FSMs, lock-free queues, fixed-point Q16.16, closed-loop PID).
 
 | Block | **20 hrs/week Track** *(Heavy BTech Weeks)* | **35 hrs/week Track** *(Break / Light Weeks)* | Daily Non-Negotiables |
@@ -44,9 +44,9 @@
 - [ ] **Day 02 (C From Absolute Zero):**
   - *Learn:* `gcc -std=c17 -Wall -Wextra -Werror`, `main`, primitive types (`int`, `double`, `size_t`, `stdint.h`), `sizeof`, `printf`, control flow, functions, `.h`/`.c` separation.
   - *Micro-build:* Port the **ISA Standard Atmosphere Calculator** to `C17` (`math.h` `isnan`/`isinf`) and verify identical output against your Day 01 Python oracle.
-- [ ] **Day 03 (C Arrays, Loops & Numerical Precision):**
-  - *Learn:* Fixed-size C arrays, loop bounds, why finite-difference step $h \in [10^{-16}, 10^{-1}]$ trades truncation vs. roundoff error, and Kahan compensated summation.
-  - *Micro-build:* Compare naive vs. **Kahan summation** over $10^7$ small accelerometer increments (`1e-5`) in both `Python` and `C`.
+- [ ] **Day 03 (C Arrays, Loops, Numerical Precision & MATLAB Vectorized Cross-Check):**
+  - *Learn:* Fixed-size C arrays, loop bounds, why finite-difference step $h \in [10^{-16}, 10^{-1}]$ trades truncation vs. roundoff error, Kahan compensated summation, plus 1-indexed `.m` matrix/vector syntax in `L1/MATLAB/` (MATLAB).
+  - *Micro-build:* Compare naive vs. **Kahan summation** over $10^7$ small accelerometer increments (`1e-5`) in `Python` and `C`, plus a vectorized `.m` ISA altitude-sweep oracle (`0:1000:32000`) cross-checking Day 01–02 outputs.
 
 ### Days 04–06: C Memory, Pointers & Hardware Reality from Zero
 - [ ] **Day 04 (Addresses, Pointers & Pointer Arithmetic):**
@@ -118,8 +118,8 @@
   - Measure row-major stride-1 vs. nested-list misses with `perf stat`; profile particle loops (`cProfile`/`tracemalloc`, `perf` flamegraph on `Rust --release` & `C++ -O3`) and refactor AoS (`Vec<Particle>`) to SoA (`Particles { xs, ys, ... }`) targeting $\ge 5\times$ speedup.
 - [ ] **Day 27 (Numerical Conditioning, Root-Finding & Quadrature):**
   - Hybrid safeguarded Newton-Raphson + bisection fallback on ill-conditioned/area-Mach equations + Adaptive Simpson quadrature ($\epsilon = 10^{-8}$) for total impulse $\int T(t)\,dt$.
-- [ ] **Day 28 (Linear Algebra: Partial-Pivoting Gauss, CSR `SpMV` & Tiled Matmul):**
-  - Dense $Ax=b$ with partial pivoting (detecting singular matrices); Compressed Sparse Row (`values`, `col_idx`, `row_ptr`) `SpMV`; cache-blocked $512\times 512$ matmul (`ijk` vs. `ikj` vs. tiled $B\times B$) + Roofline arithmetic intensity ($\text{FLOPs/Byte}$).
+- [ ] **Day 28 (Linear Algebra: Partial-Pivoting Gauss, CSR `SpMV`, Tiled Matmul & `.m` Oracle):**
+  - Dense $Ax=b$ with partial pivoting (detecting singular matrices); Compressed Sparse Row (`values`, `col_idx`, `row_ptr`) `SpMV`; cache-blocked $512\times 512$ matmul (`ijk` vs. `ikj` vs. tiled $B\times B$) + Roofline arithmetic intensity ($\text{FLOPs/Byte}$); verify solution residuals & condition number `cond(A)` against `A \ b` in `.m` (MATLAB).
 - [ ] **Day 29 (Dispatch Cost, Pluggable Sensor HAL & TMR Voter):**
   - Benchmark Rust generics vs. `&mut dyn` vs. enum dispatch ($10^7$ reads), C++ templates vs. `virtual`, Python `Protocol` vs. `ABC`; build deterministic XorShift64 `NoisySim`/`FaultInjected` `Barometer`/`Imu` HAL + 3-sensor Aerospace TMR voter.
 - [ ] **Day 30 (Multi-Threading, GIL vs. `Send`/`Sync`, Deadlock Proofs & Rebuild Batch 1):**
@@ -149,8 +149,8 @@
   - Concurrent UDP receiver across 10 simulated vehicles with `500 ms` `CommsLost` watchdog + idempotent uplink command retry with jittered backoff; Launch countdown critical-path scheduler ($T_0$ slack) + cascading `Blocked` fault propagation.
 - [ ] **Day 38 (OS Jitter Profiling, Rate Limiter & Fixed-Point Q16.16 Engine):**
   - Measure p50/p99/max 500 Hz / 1 kHz loop jitter (`time.monotonic_ns`, `Instant`, `clock_gettime`, `perf`); deterministic token-bucket limiter; integer-only **Q16.16 fixed-point** `add`, `sub`, `i64`-widened `mul`, `div`, and LUT `sin_q16` (`<1e-3` error vs. `f64`).
-- [ ] **Day 39 (Butterworth Biquad, Anti-Windup PID & Dockerized HIL):**
-  - 2nd-order Butterworth biquad LPF (frequency-sweep verified); discrete **PID with anti-windup and derivative-on-measurement (`-dy/dt`, zero derivative kick)** coupled to a 1D hover plant (auto-computing rise time, % overshoot, 2% settling time, SS error) + sensor dropout & actuator saturation faults inside a Dockerized C/C++/Rust↔Python HIL harness.
+- [ ] **Day 39 (Butterworth Biquad, Anti-Windup PID, `.m` Control Cross-Check & Dockerized HIL):**
+  - 2nd-order Butterworth biquad LPF (frequency-sweep verified); discrete **PID with anti-windup and derivative-on-measurement (`-dy/dt`, zero derivative kick)** coupled to a 1D hover plant (auto-computing rise time, % overshoot, 2% settling time, SS error) + cross-check step response & frequency attenuation in `.m` (`MATLAB`) + sensor dropout & actuator saturation faults inside a Dockerized C/C++/Rust↔Python HIL harness.
 - [ ] **Day 40 (2-Body Orbital Propagator & Sounding Rocket Ascent):**
   - Simulate 10 elliptical LEO orbits ($\mu = 3.986004418 \times 10^{14}\ \text{m}^3/\text{s}^2$) comparing **Forward Euler vs. Symplectic Euler vs. RK4** ($\Delta E/E_0$, $\Delta h/h_0$), plus stiff RK4 stability boundary check; 1D variable-mass sounding rocket ascent (Day 01/02 ISA drag, $g(h)$, $\dot{m}$, max-Q).
 - [ ] **Day 41 (TDMA Solver & SPD-Verified Conjugate Gradient):**
@@ -159,8 +159,8 @@
   - Solve $\frac{\partial T}{\partial t} = \alpha \frac{\partial^2 T}{\partial x^2}$ via Explicit FTCS (demonstrate CFL blow-up at $r > 0.5$) vs. Implicit Crank-Nicolson (**explicitly demonstrate non-physical Crank-Nicolson oscillations on sharp discontinuities at large $r$ despite unconditional von Neumann stability**); run on 3 grids ($h, 2h, 4h$) to compute observed order $p$, Richardson Extrapolation, and **ASME V&V 20-2009 GCI**.
 - [ ] **Day 43 (Separated 2D Axial Truss FEM & Load Envelope):**
   - $O(N \log N)$ sweep-line structural load envelope; **2D Axial Truss FEM** (2 DOF/node $[u_x, u_y]$) assembling $K = \sum K_e$, applying pin/roller BCs, solving via Day 28 partial-pivoting Gauss, computing axial stress, yield SF, and Euler buckling $P_{cr} = \pi^2 EI/(KL)^2$.
-- [ ] **Day 44 (Separated Euler-Bernoulli Beam FEM & ASME Y14.5 Stack-Up):**
-  - **Euler-Bernoulli Beam FEM** (2 DOF/node $[w, \theta]$ with cubic Hermite shape functions, validated against analytical cantilever $\delta = FL^3/(3EI)$ `<1e-6` error); **ASME Y14.5** worst-case vs. RSS $3\sigma$ & Monte Carlo tolerance stack-up.
+- [ ] **Day 44 (Separated Euler-Bernoulli Beam FEM, `.m` Matrix Cross-Check & ASME Y14.5 Stack-Up):**
+  - **Euler-Bernoulli Beam FEM** (2 DOF/node $[w, \theta]$ with cubic Hermite shape functions, validated against analytical cantilever $\delta = FL^3/(3EI)$ `<1e-6` error and cross-checked with `K \ F` in `.m` MATLAB); **ASME Y14.5** worst-case vs. RSS $3\sigma$ & Monte Carlo tolerance stack-up.
 - [ ] **Day 45 ($SO(3)$ Quaternions, Overlapping Allan Variance & 3-DOF MEKF):**
   - Unit quaternion multiplication, conjugate, rotation, small-angle $\exp(\frac{1}{2}\delta\theta)$, $\det(R)=1, R^TR=I$; Overlapping Allan Deviation (ARW & bias instability); complete **3-DOF Error-State Multiplicative Quaternion EKF** (`q_hat`, $3\times 3$ `P`, gyro bias, singularity-free at $\pm 90^\circ$) + 1D B-dot magnetorquer.
 - [ ] **Day 46 (Laval Nozzle, Normal Shock, Bartz Heat Flux & Native Batch FFI):**

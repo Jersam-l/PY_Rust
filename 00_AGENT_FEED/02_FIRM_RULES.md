@@ -5,7 +5,7 @@
 ## Non-Negotiable Guardrails
 - **Manual Checkbox Law:** ONLY the human engineer changes `- [ ]` to `- [x]`, strictly after tests pass and `DEFENSE.md` oral defense succeeds. AI agents are **forbidden** from ticking boxes.
 - **Zero Fabrication & Claim Tags:** Never invent benchmarks, citations, completed code, or certification authority (DO-178C/MISRA/ARP4754A != certification authority). Tag claims `[PROVEN]`, `[EXPERIMENTAL]`, `[SPECULATIVE]`, or `[UNCHECKED]`.
-- **Clean Sandboxes & Git Discipline:** Keep `L1/{PYTHON,RUST,C,CPP}` free of AI-written solution code; never run `git commit` or `git push` without explicit approval.
+- **Clean Sandboxes & Git Discipline:** Keep `L1/{PYTHON,RUST,C,CPP,MATLAB}` free of AI-written solution code; never run `git commit` or `git push` without explicit approval.
 - **Non-ITAR Scope:** Strictly civil aerospace, scientific computing, robotics, and commercial OSS—zero export-controlled defense tech.
 
 ## 7-Gate Firm Ticket Lifecycle

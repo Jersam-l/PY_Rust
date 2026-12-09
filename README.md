@@ -1,6 +1,6 @@
 # PY_Rust — High-Velocity Engineering, Product Mastery & Firm Workflow
 
-> **Timeline:** **8 Dec 2026 -> 31 Mar 2027 (113 days remaining)** -> **Apr 2027 – May 2028+ (Pre- & Post-Graduation)**.  
+> **Timeline:** **9 Dec 2026 -> 31 Mar 2027 (112 days remaining)** -> **Apr 2027 – May 2028+ (Pre- & Post-Graduation)**.  
 > **Primary Spike A:** Simulation, Aerospace Physics & Scientific Software (`Python + Rust + Modern C++ -> CUDA/HPC & V&V`).  
 > **Secondary Spike B:** Embedded Systems, Flight Software, Robotics & HIL (`C + Modern C++ + Rust -> STM32/ROS 2/HIL`).  
 > **Architecture:** Built to be `parsimonious (efficient with minimal resources)`—with one drag-and-drop AI folder (`00_AGENT_FEED/`) and one manual checkbox hub (`01_PROGRESS/`).
@@ -13,7 +13,7 @@
 | :--- | :--- | :--- |
 | **Start or Recover ANY AI Session** | Drag **`00_AGENT_FEED/`** + [01_PROGRESS/01_DASHBOARD.md](01_PROGRESS/01_DASHBOARD.md) | Restores exact 31 Mar 2027 clock, firm `MODE 1` rules, curiosity format, and `L0–L5` rubric in `<100` lines. |
 | **Track Checkboxes, Plan & IELTS** | Edit **`01_PROGRESS/`** manually | Single hub for your dashboard, 49-day plan + schedules, evidence ledger, and global hiring/IELTS tracker. |
-| **Code Days 01–49 Clean-Room** | [L1/README.md](L1/README.md) + `L1/{PYTHON,RUST,C,CPP}/` | Comparative guide, verified toolchain, sanitizer gates, kata/defense templates, primary sources, and clean sandboxes. |
+| **Code Days 01–49 Clean-Room** | [L1/README.md](L1/README.md) + `L1/{PYTHON,RUST,C,CPP,MATLAB}/` | Comparative guide, verified toolchain, sanitizer gates, kata/defense templates, primary sources, and clean sandboxes. |
 | **Build Tier 1–3 Proof Artifacts** | [projects/README.md](projects/README.md) | 7-gate shipping ladder (`JASTRIX`, `VIGIL-X`, `FEM Suite`, OSS crates, original inventions). |
 
 ---
@@ -32,7 +32,7 @@ See [01_PROGRESS/04_CAREER_AND_IELTS.md](01_PROGRESS/04_CAREER_AND_IELTS.md) for
 *Strategy: Compress deep systems & numerical mastery into **49 days** so the remaining **64 days** produce shippable public proof, global applications, and Band 8.5+ IELTS readiness—avoiding `ephemeral (short-lived)` tutorial binges.*
 
 ### Horizon 1: 49-Day Core Programming & Systems Sprint (Days 1–49 | Dec 2026 – Late Jan 2027)
-- **Core Stack:** `Python 3.10+` + `Rust` + `C & Modern C++17/20` + Daily Linux/GDB/ASan/UBSan/Valgrind/`perf`/Git CI (70% Spike A simulation/HPC, 30% Spike B embedded/HIL).
+- **Core Stack:** `Python 3.10+` + `Rust` + `C & Modern C++17/20` + `MATLAB (.m verification)` + Daily Linux/GDB/ASan/UBSan/Valgrind/`perf`/Git CI (70% Spike A simulation/HPC, 30% Spike B embedded/HIL).
 - **Schedules & Daily Checkboxes:** See the **20 hrs/week** and **35 hrs/week** weekly schedules plus all 49 days in [01_PROGRESS/02_L1_49DAY_PLAN.md](01_PROGRESS/02_L1_49DAY_PLAN.md).
 
 ### Horizon 2: Shipping, Public Evidence & Global Applications (Days 50–113 | Late Jan – 31 Mar 2027)
@@ -49,7 +49,7 @@ See [01_PROGRESS/04_CAREER_AND_IELTS.md](01_PROGRESS/04_CAREER_AND_IELTS.md) for
 
 ---
 
-## 4. Consolidated Repository Structure (8 Directories)
+## 4. Consolidated Repository Structure (9 Directories)
 
 ```text
 PY_Rust/
@@ -67,12 +67,13 @@ PY_Rust/
 │   └── 04_CAREER_AND_IELTS.md
 ├── L1/
 │   ├── README.md                    # Comparative guide, toolchain, kata/defense templates, primary sources
-│   ├── PYTHON/                      # (.gitignore + .gitkeep only)
-│   ├── RUST/                        # (.gitignore + .gitkeep only)
-│   ├── C/                           # (.gitignore + .gitkeep only)
-│   └── CPP/                         # (.gitignore + .gitkeep only)
+│   ├── PYTHON/                      # hi_bro.py + dayXX clean sandboxes
+│   ├── RUST/                        # hi_bro.rs + dayXX clean sandboxes
+│   ├── C/                           # hi_bro.c + dayXX clean sandboxes
+│   ├── CPP/                         # hi_bro.cpp + dayXX clean sandboxes
+│   └── MATLAB/                      # hi_bro.m (MATLAB matrix & controls verification)
 └── projects/
     └── README.md                    # All 3 project tiers + O-1A checklist + Invention Charter
 ```
 
-To `mitigate (reduce the severity of)` Day 00 setup friction, verify your installed toolchains and complete the remaining `sudo apt` / Day 00 checkboxes (`valgrind`, optional `clang`) in [01_PROGRESS/01_DASHBOARD.md](01_PROGRESS/01_DASHBOARD.md) before coding Day 01.
+To `mitigate (reduce the severity of)` Day 00 setup friction, verify your installed toolchains and complete the remaining Day 00 checkboxes (`MATLAB`, `valgrind`, optional `clang`) in [01_PROGRESS/01_DASHBOARD.md](01_PROGRESS/01_DASHBOARD.md) before coding further.
