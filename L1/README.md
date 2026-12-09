@@ -18,30 +18,32 @@ Never assume an unverified version. Below is the measured environment on this Li
 | **GCC / G++** | `[PROVEN]` Installed | `gcc 11.4.0` / `g++ 11.4.0` (supports C17, C++20, `-fsanitize=address,undefined`) |
 | **CMake / GDB / perf** | `[PROVEN]` Installed | `cmake 3.22.1`, `gdb 12.1`, `perf 6.8.12` |
 | **Git / Docker** | `[PROVEN]` Installed | `git 2.34.1`, `docker 29.6.1` |
-| **Antigravity IDE Extensions** | `[PROVEN]` Installed | `rust-lang.rust-analyzer`, `tamasfe.even-better-toml`, `vadimcn.vscode-lldb`, `llvm-vs-code-extensions.vscode-clangd`, `webfreak.debug`, `ms-vscode.cmake-tools`, `twxs.cmake`, `charliermarsh.ruff`, `ms-python.mypy-type-checker` |
+| **Antigravity IDE Extensions** | `[PROVEN]` Installed | `rust-lang.rust-analyzer`, `tamasfe.even-better-toml`, `vadimcn.vscode-lldb`, `llvm-vs-code-extensions.vscode-clangd`, `webfreak.debug`, `ms-vscode.cmake-tools`, `twxs.cmake`, `charliermarsh.ruff`, `ms-python.mypy-type-checker`, `mathworks.language-matlab` (`v1.3.16`) |
+| **MATLAB R2025b (Core)** | `[PROVEN]` Installed | `4.4 GB` in `~/MATLAB` + `~/.local/bin/matlab` + `"MATLAB.installPath"` set; - [ ] Activate Karunya license via `~/MATLAB/bin/glnxa64/MathWorksProductAuthorizer.sh` |
 | **Valgrind** *(Requires `sudo`)* | **MISSING** | - [ ] Run `sudo apt update && sudo apt install -y valgrind` for C/C++ heap/leak checks alongside ASan |
 | **Clang / LLDB** *(Optional, `sudo`)* | **MISSING** | - [ ] Optionally run `sudo apt install -y clang clangd lldb` for cross-compiler diagnostics |
 
 ### Beginner Setup & First Compile Cheatsheet (Day 01 Reference)
-Run these exact commands inside `L1/{PYTHON,C,CPP,RUST}/`—no boilerplate bloat:
+Run these exact commands inside `L1/{PYTHON,C,CPP,RUST,MATLAB}/`—no boilerplate bloat:
 
 ```bash
 # 1. Python (.venv activation + QA)
 source L1/PYTHON/.venv/bin/activate
-python3 main.py && pytest -v && mypy --strict main.py && ruff check .
+python3 L1/PYTHON/hi_bro.py && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -v && mypy --strict main.py && ruff check .
 
 # 2. C17 (Strict warnings + Address/UB Sanitizers + debug symbols)
-gcc -std=c17 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined main.c -lm -o app
-./app
+gcc -std=c17 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined L1/C/hi_bro.c -lm -o app.out && ./app.out
 
 # 3. Modern C++20 (Strict warnings + Sanitizers)
-g++ -std=c++20 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined main.cpp -o app
-./app
+g++ -std=c++20 -Wall -Wextra -Werror -pedantic -g -fsanitize=address,undefined L1/CPP/hi_bro.cpp -o app.out && ./app.out
 
-# 4. Rust (Activate PATH once if needed, then create/test/lint)
+# 4. Rust (Activate PATH once if needed, single-file or Cargo)
 . "$HOME/.cargo/env"
-cargo new day10_calc && cd day10_calc
-cargo test && cargo clippy --all-targets -- -D warnings && cargo fmt --check
+rustc L1/RUST/hi_bro.rs -o hi_bro.out && ./hi_bro.out
+cargo new day10_calc && cd day10_calc && cargo test && cargo clippy --all-targets -- -D warnings
+
+# 5. MATLAB (.m batch execution once minimal local MATLAB is installed & licensed)
+matlab -batch "run('L1/MATLAB/hi_bro.m')"
 ```
 
 ### Clean Workspace Layout (Zero Pre-Built Solutions)
@@ -49,10 +51,11 @@ cargo test && cargo clippy --all-targets -- -D warnings && cargo fmt --check
 ```text
 L1/
 ├── README.md        # Comparative guide, toolchain, templates & verified primary sources
-├── PYTHON/          # Clean Python 3.10+ workspace (.gitignore + .gitkeep only)
-├── RUST/            # Clean Rust Cargo workspace (.gitignore + .gitkeep only)
-├── C/               # Clean C11/C17 bare-metal/systems workspace (.gitignore + .gitkeep only)
-└── CPP/             # Clean Modern C++17/20 & CMake workspace (.gitignore + .gitkeep only)
+├── PYTHON/          # hi_bro.py + Python 3.10+ sandboxes (.venv gitignored at root)
+├── RUST/            # hi_bro.rs + Rust Cargo sandboxes
+├── C/               # hi_bro.c + C11/C17 bare-metal/systems sandboxes
+├── CPP/             # hi_bro.cpp + Modern C++17/20 & CMake sandboxes
+└── MATLAB/          # hi_bro.m + MATLAB matrix & controls verification
 ```
 
 Recommended per-day layout inside your sandboxes (using Section 3 templates below):
@@ -61,14 +64,14 @@ Recommended per-day layout inside your sandboxes (using Section 3 templates belo
 - `dayXX/tests/` (adversarial unit, convergence, and fault-injection tests)
 - `dayXX/DEFENSE.md` (5 closed-book questions + 150-word IELTS Band 8.5+ defense)
 
-### Comparative Language Lens (Why Three Languages?)
+### Comparative Language Lens (Why Core Systems + MATLAB?)
 
-| Dimension | `Python 3.10+` | `Rust` | `C17 / Modern C++20` |
-| :--- | :--- | :--- | :--- |
-| **Memory & Ownership** | Heap `PyObject`, refcount + cycle GC, `__slots__` reduces dict overhead | Stack-by-default, affine ownership, `&` / `&mut` aliasing rules, zero-cost slices | Manual `malloc`/`free` (C) vs. RAII `unique_ptr`/`vector`/`span` (C++20); raw pointer UB risk |
-| **Types & Failure Modes** | Runtime exceptions, `dataclass(frozen=True)`, `typing.Protocol` | Algebraic `enum`, `Result<T, E>`, typestate markers, zero `.unwrap()` in libs | C error codes/bitmasks; C++ `std::variant`, `expected`/exceptions, `static_assert` |
-| **Concurrency** | GIL limits CPU threads; `multiprocessing` or `asyncio` I/O | `Send`/`Sync` compile-time data-race freedom, atomics (`Acquire`/`Release`) | `std::thread`, `<atomic>`, `alignas(64)` cache-line control; data races are silent UB |
-| **HPC & FFI Boundary** | Orchestration, test oracles, plotting; slow scalar loops | LLVM vectorization, `#[repr(C)]`, `cdylib` / `PyO3` native kernels | Industry standard for CUDA, STM32 HAL, ROS 2, Ansys/OpenFOAM ABI boundaries |
+| Dimension | `Python 3.10+` | `Rust` | `C17 / Modern C++20` | `MATLAB (.m)` |
+| :--- | :--- | :--- | :--- | :--- |
+| **Memory & Ownership** | Heap `PyObject`, refcount + cycle GC, `__slots__` reduces dict overhead | Stack-by-default, affine ownership, `&` / `&mut` aliasing rules, zero-cost slices | Manual `malloc`/`free` (C) vs. RAII `unique_ptr`/`vector`/`span` (C++20); raw pointer UB risk | 1-indexed copy-on-write dense/sparse arrays (`double` by default) |
+| **Types & Failure Modes** | Runtime exceptions, `dataclass(frozen=True)`, `typing.Protocol` | Algebraic `enum`, `Result<T, E>`, typestate markers, zero `.unwrap()` in libs | C error codes/bitmasks; C++ `std::variant`, `expected`/exceptions, `static_assert` | Dynamic matrices; silent broadcasting/dimension errors unless asserted |
+| **Concurrency** | GIL limits CPU threads; `multiprocessing` or `asyncio` I/O | `Send`/`Sync` compile-time data-race freedom, atomics (`Acquire`/`Release`) | `std::thread`, `<atomic>`, `alignas(64)` cache-line control; data races are silent UB | Vectorized BLAS/LAPACK matrix math (avoid scalar `for` loops) |
+| **Aerospace Role** | Orchestration, test oracles, plotting; slow scalar loops | LLVM vectorization, `#[repr(C)]`, `cdylib` / `PyO3` native kernels | Industry standard for CUDA, STM32 HAL, ROS 2, Ansys/OpenFOAM ABI boundaries | Rapid linear-algebra, GNC step-response & matrix oracle cross-checks |
 
 Using all three prevents `ephemeral (short-lived)` syntax-only knowledge and forces `parsimonious (efficient with minimal resources)` system boundaries.
 

@@ -45,3 +45,9 @@ flamegraph.svg
 *.gcov
 vgcore.*
 *.log
+
+# MATLAB / GNU Octave
+*.mat
+*.asv
+octave-workspace
+octave-core
