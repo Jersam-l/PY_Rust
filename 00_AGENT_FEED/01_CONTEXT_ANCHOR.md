@@ -22,7 +22,7 @@
 ## Lean Repository Map
 - `00_AGENT_FEED/` — Anti-drift AI pack (`01_CONTEXT_ANCHOR.md`, `02_FIRM_RULES.md`, `03_MASTERY_RUBRIC.md`).
 - `01_PROGRESS/` — Single manual tracking hub (`01_DASHBOARD.md`, `02_L1_49DAY_PLAN.md`, `03_MASTERY_LEDGER.md`, `04_CAREER_AND_IELTS.md`).
-- `L1/` — Comparative guide (`L1/README.md`) + workspaces (`PYTHON/`, `RUST/`, `C/`, `CPP/`, `MATLAB/`).
+- `L1/` — Comparative guide (`L1/README.md`), 5-language syntax map (`L1/LANGUAGE_COMPARISON.md`), + workspaces (`PYTHON/`, `RUST/`, `C/`, `CPP/`, `MATLAB/`).
 - `projects/` — Consolidated 3-Tier specs, O-1A checklist & Invention Charter (`projects/README.md`).
 - `README.md` — Master overview + 3-Horizon Roadmap.
 

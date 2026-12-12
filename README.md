@@ -11,7 +11,7 @@
 
 | Action | What to Drag / Open | Purpose |
 | :--- | :--- | :--- |
-| **Start or Recover ANY AI Session** | Drag **`00_AGENT_FEED/`** + [01_PROGRESS/01_DASHBOARD.md](01_PROGRESS/01_DASHBOARD.md) | Restores exact 31 Mar 2027 clock, firm `MODE 1` rules, curiosity format, and `L0–L5` rubric in `<100` lines. |
+| **Start or Recover ANY AI Session** | Tag **`@AGENTS.md`** alone *(or drag `00_AGENT_FEED/`)* | `AGENTS.md` forces the AI to tool-read `00_AGENT_FEED/`, `01_PROGRESS/`, and `L1/LANGUAGE_COMPARISON.md` automatically. |
 | **Track Checkboxes, Plan & IELTS** | Edit **`01_PROGRESS/`** manually | Single hub for your dashboard, 49-day plan + schedules, evidence ledger, and global hiring/IELTS tracker. |
 | **Code Days 01–49 Clean-Room** | [L1/README.md](L1/README.md) + `L1/{PYTHON,RUST,C,CPP,MATLAB}/` | Comparative guide, verified toolchain, sanitizer gates, kata/defense templates, primary sources, and clean sandboxes. |
 | **Build Tier 1–3 Proof Artifacts** | [projects/README.md](projects/README.md) | 7-gate shipping ladder (`JASTRIX`, `VIGIL-X`, `FEM Suite`, OSS crates, original inventions). |
@@ -67,6 +67,7 @@ PY_Rust/
 │   └── 04_CAREER_AND_IELTS.md
 ├── L1/
 │   ├── README.md                    # Comparative guide, toolchain, kata/defense templates, primary sources
+│   ├── LANGUAGE_COMPARISON.md       # Python -> C17 -> C++20 -> Rust -> MATLAB syntax & paradigm bridge
 │   ├── PYTHON/                      # hi_bro.py + dayXX clean sandboxes
 │   ├── RUST/                        # hi_bro.rs + dayXX clean sandboxes
 │   ├── C/                           # hi_bro.c + dayXX clean sandboxes
