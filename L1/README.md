@@ -1,6 +1,7 @@
 # L1: 49-Day Comparative Engineering Core (`Python ↔ Rust ↔ C / Modern C++`)
 
-> **FEED `00_AGENT_FEED/` + THIS FILE + [../01_PROGRESS/02_L1_49DAY_PLAN.md](../01_PROGRESS/02_L1_49DAY_PLAN.md) TO YOUR AI WHEN EXECUTING DAYS 01–49.**  
+> **FEED `@AGENTS.md` (or `00_AGENT_FEED/` + THIS FILE + [../01_PROGRESS/02_L1_49DAY_PLAN.md](../01_PROGRESS/02_L1_49DAY_PLAN.md)) TO YOUR AI WHEN EXECUTING DAYS 01–49.**  
+> **New to C / C++ / Rust / MATLAB?** Read [LANGUAGE_COMPARISON.md](LANGUAGE_COMPARISON.md) first—it maps every Python concept to its true native counterpart without forcing Python habits onto other languages.  
 > **Primary Spike (70%):** High-Performance Simulation, Aerospace Physics & Scientific Software (`Python + Rust + Modern C++`).  
 > **Secondary Capability (30%):** Embedded Systems, Flight Software, Robotics & HIL (`C + Modern C++ + Rust`).
 
