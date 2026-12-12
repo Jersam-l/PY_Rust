@@ -1,7 +1,7 @@
 # TICKET: `L1-D01-R01` — Rust Port: Stack Structs, `Result<T, E>` & ISA Atmosphere
 
 > **Stage:** `Stage 1 (Days 01–14)` | **Auto-Mode:** `Build (Mode 1)` | **Language:** `Rust 1.100.1`  
-> **Rule:** Design every struct, enum, constant, and helper yourself inside the blank `src/lib.rs`. Tick `- [ ]` boxes manually ONLY after `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check`, and [DEFENSE.md](DEFENSE.md) pass.
+> **Rule:** Design every struct, enum, `impl` block, constant, and helper yourself inside the blank `src/isa_atmosphere.rs` (`src/lib.rs` only re-exports it for Cargo). Tick `- [ ]` boxes manually ONLY after `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check`, and [DEFENSE.md](DEFENSE.md) pass.
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## 2. Rust Basics Toolkit (Unrelated Toy Examples — Zero Solution Code)
 
-Before writing `src/lib.rs`, study how Rust expresses `struct`, `enum`, `const` arrays, and `f64` math:
+Before writing `src/isa_atmosphere.rs`, study how Rust expresses `struct`, `enum`, `const` arrays, and `f64` math (note: Rust has **NO `class`** and **NO exceptions**):
 
 ```rust
 // 1. Stack-allocated struct & algebraic error enum
@@ -56,7 +56,7 @@ pub fn make_box(w: f64) -> Result<BoxState, BoxError> {
 
 ## 3. Readable Engineering Spec & Minimal Entry Contract
 
-Build `src/lib.rs` from a 0-byte blank file exposing these public items (matching `tests/test_day01.rs`):
+Build `src/isa_atmosphere.rs` from a 0-byte blank file exposing these public items (matching `tests/test_day01.rs`):
 1. `pub fn probe_machine_epsilon() -> (f64, f64)` — returns `((1.0 + 1e-16) - 1.0, (1.0 + 1e-15) - 1.0)`.
 2. `#[derive(Debug, Clone, Copy, PartialEq)] pub struct AtmosphereState` — public `f64` fields: `temperature_k`, `pressure_pa`, `density_kg_m3`, `speed_of_sound_mps`.
 3. `#[derive(Debug, Clone, Copy, PartialEq, Eq)] pub enum AltitudeError` — variants: `NonFinite`, `OutOfBounds`.
@@ -79,7 +79,7 @@ Build `src/lib.rs` from a 0-byte blank file exposing these public items (matchin
 
 ## 5. Acceptance Criteria & Manual Checklist
 - [ ] **Prediction Logged:** Filled Section 3 `size_of` prediction before coding.
-- [ ] **Clean-Room Build:** Implemented `src/lib.rs` from a 0-byte blank file (zero `.unwrap()`).
+- [ ] **Clean-Room Build:** Implemented `src/isa_atmosphere.rs` from a 0-byte blank file (zero `.unwrap()`).
 - [ ] **Tests Pass:** `cargo test` passes all tests in `tests/test_day01.rs`.
 - [ ] **Lint & Format Clean:** `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check` pass.
 - [ ] **Oral Defense & Ledger:** Passed [DEFENSE.md](DEFENSE.md) and logged `L2` evidence in [../../../01_PROGRESS/03_MASTERY_LEDGER.md](../../../01_PROGRESS/03_MASTERY_LEDGER.md).
